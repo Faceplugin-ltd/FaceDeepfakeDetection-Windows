@@ -1,7 +1,7 @@
 """ctypes bindings to FaceLivenessSDK.dll (Face Liveness SDK, Windows).
 
 This app calls FaceSDK_deepfake_all(jpeg_bytes, len, out) and reads the JSON string.
-initSDK still loads det, lmk, and live. deepfake.fpx loads on the first deepfake call.
+det.fpx loads at init. deepfake.fpx loads from lib/cpu on the first deepfake call.
 """
 
 from __future__ import annotations

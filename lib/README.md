@@ -1,6 +1,8 @@
 # Runtime libraries
 
-Use the Face Liveness CPU runtime, then add `deepfake.fpx`. Copy the files into `cpu\`.
+Download `runtime.zip` and extract it into `cpu\`:
+
+https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Windows/releases/tag/latest
 
 Expected files:
 
@@ -8,10 +10,8 @@ Expected files:
 - `onnxruntime.dll`
 - `onnxruntime_providers_shared.dll`
 - `fpmodels\det.fpx`
-- `fpmodels\lmk.fpx`
-- `fpmodels\live.fpx`
-- `fpmodels\deepfake.fpx` — loaded on the first deepfake call; not in the Face Liveness runtime zip today
+- `fpmodels\deepfake.fpx`
 
-`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. This app calls `FaceSDK_deepfake_all` only.
+`det.fpx` loads at init. `deepfake.fpx` loads on the first deepfake call.
 
 Then `python app.py`.

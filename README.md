@@ -15,7 +15,7 @@ Jump: [Quick start](#quick-start) · [Get the runtime](#get-the-runtime) · [Sta
 ## Quick start
 
 - [ ] Clone [FaceDeepfakeDetection-Windows](https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Windows)
-- [ ] Put the Face Liveness CPU runtime in `lib\cpu\`, including `fpmodels\deepfake.fpx` — [Get the runtime](#get-the-runtime)
+- [ ] Download `runtime.zip` from [Releases](https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Windows/releases/tag/latest) and extract it into `lib\cpu\` — [Get the runtime](#get-the-runtime)
 - [ ] Start the API: `python app.py`
 - [ ] Confirm it is running: `curl -s http://127.0.0.1:8095/api/health`
 - [ ] Activate a **Liveness only** or **Recognition + Liveness** key
@@ -27,7 +27,7 @@ No Docker on Windows. For Docker, use [FaceDeepfakeDetection-Docker](https://git
 
 Face Deepfake answers one question about one photo: *is this frame a deepfake?* The score covers the whole frame. A face does not have to be present. `fake` is true when `fake_score` is strictly above `0.5`.
 
-The process loads the Face Liveness SDK. `initSDK` still loads `det.fpx`, `lmk.fpx`, and `live.fpx`. `deepfake.fpx` loads on the first deepfake call.
+The process loads the Face Liveness SDK. `det.fpx` loads at init. `deepfake.fpx` loads on the first deepfake call.
 
 Presentation-attack liveness (print, screen, mask) is Face Liveness Detection on port **8093**, not this app.
 
@@ -50,7 +50,21 @@ Presentation-attack liveness (print, screen, mask) is Face Liveness Detection on
 
 ## Get the runtime
 
-Copy the Face Liveness CPU runtime into `lib\cpu\`. Add `fpmodels\deepfake.fpx` beside the other models. `deepfake.fpx` is not in the Face Liveness runtime zip today.
+`.\lib\cpu\` is empty on GitHub because the native binaries and the model are too large. This product is **CPU-only** — there is no `gpu\` package.
+
+**[Download the runtime from Releases](https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Windows/releases/tag/latest)**
+
+The release holds one archive, **`runtime.zip`**.
+
+1. Clone the repo (if you have not already):
+
+```bat
+git clone https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Windows.git
+cd FaceDeepfakeDetection-Windows
+```
+
+2. Open the release page above and download **`runtime.zip`**.
+3. Extract it and put every file **directly** into `.\lib\cpu\` — not inside a nested subfolder.
 
 ```text
 FaceDeepfakeDetection-Windows/
@@ -60,18 +74,16 @@ FaceDeepfakeDetection-Windows/
         ├── onnxruntime_providers_shared.dll
         └── fpmodels/
                 ├── det.fpx
-                ├── lmk.fpx
-                ├── live.fpx
                 └── deepfake.fpx
 ```
 
-`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. `deepfake.fpx` loads on the first deepfake call.
+`det.fpx` loads at init. `deepfake.fpx` loads on the first deepfake call.
+
+Wrong layout: `lib\cpu\SomeFolder\FaceLivenessSDK.dll` (a nested folder breaks local runs).
 
 ```bat
 dir lib\cpu\FaceLivenessSDK.dll
 dir lib\cpu\fpmodels\det.fpx
-dir lib\cpu\fpmodels\lmk.fpx
-dir lib\cpu\fpmodels\live.fpx
 dir lib\cpu\fpmodels\deepfake.fpx
 ```
 
